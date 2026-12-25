@@ -23,7 +23,21 @@ export default function RepositoryIndex({ auth, repositories }) {
                     </div>
                 </td>
                 <td className="px-12 py-4 text-sm text-center font-medium whitespace-nowrap">
-                    <h6 className="text-gray-500 dark:text-gray-400">{data.full_name}</h6>
+                    <h6 className="text-gray-500 dark:text-gray-400">
+                        {data.html_url?.startsWith('https://github.com/') ? (
+                            <a
+                                href={data.html_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline"
+                            >
+                                {data.full_name}
+                                <span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                        ) : (
+                            data.full_name
+                        )}
+                    </h6>
                 </td>
                 <td className="px-4 py-4 text-sm text-center whitespace-nowrap">
                     <div>
